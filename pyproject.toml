@@ -9,6 +9,7 @@ dependencies = [
     "marimo[recommended]>=0.20.2",
     "matplotlib>=3.10.8",
     "numpy>=2.4.2",
+    "pytest>=9.0.2",
     "ruff>=0.15.4",
     "scipy>=1.17.1",
 ]
