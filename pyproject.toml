@@ -1,0 +1,13 @@
+[project]
+name = "domstolsventetider"
+version = "0.1.0"
+description = "Vi bruger køteori til at undersøge ventetiderne ved domstolene."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ciw>=3.2.7",
+    "marimo>=0.20.2",
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.2",
+    "scipy>=1.17.1",
+]
