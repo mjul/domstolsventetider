@@ -10,8 +10,10 @@ Vi bruger køteori til at undersøge ventetiderne ved domstolene.
 
 ## Kvikstart
 
-```
-uv ...
+Start GUI:
+
+```PowerShell
+uv run marimo edit --watch notebooks/simulation.py
 ```
 
 
