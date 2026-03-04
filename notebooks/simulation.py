@@ -165,5 +165,46 @@ def _(mo, results):
     return
 
 
+@app.cell
+def _(HovedforhandlingScheduler):
+    import numpy as np
+    import altair as alt
+    import polars as pl
+
+    bs = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
+    gns = []
+    p95s = []
+    n = 100
+    for b in bs:
+        scheduler = HovedforhandlingScheduler(0, b, b, b)
+        r = scheduler.simulate(antal_sager=n, seed=1)
+        gns.append(r['gennemsnit'])
+        p95s.append(r['p95'])
+
+    df = pl.DataFrame({
+        'b': bs,
+        'gns': gns,
+        'p95': p95s
+    })
+    return alt, df
+
+
+@app.cell
+def _(alt, df, mo):
+
+    # 2. Create the Altair chart using the Polars DataFrame
+    _chart = alt.Chart(df).mark_line().encode(
+        x=alt.X('b:Q', axis=alt.Axis(format='%'), title='Belægningsgrad (alle)'),
+        y=alt.Y('p95:Q', title='P 95')
+    ).properties(
+        title='Ventetiderne stiger når belægningsgraderne stiger',
+        width=600,
+        height=400
+    )
+
+    mo.ui.altair_chart(_chart)
+    return
+
+
 if __name__ == "__main__":
     app.run()
