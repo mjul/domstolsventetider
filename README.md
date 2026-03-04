@@ -16,4 +16,11 @@ Start GUI:
 uv run marimo edit --watch notebooks/simulation.py
 ```
 
+```PowerShell
+uv run pytest
+```
 
+Kodeformattering:
+```PowerShell
+uv run ruff format src notebooks
+```
