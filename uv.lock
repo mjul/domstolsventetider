@@ -214,7 +214,7 @@ wheels = [
 [[package]]
 name = "domstolsventetider"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "ciw" },
     { name = "marimo", extra = ["recommended"] },

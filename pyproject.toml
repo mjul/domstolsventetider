@@ -13,3 +13,14 @@ dependencies = [
     "ruff>=0.15.4",
     "scipy>=1.17.1",
 ]
+[build-system]
+requires = ["uv_build >= 0.10.7, <0.11.0"]
+build-backend = "uv_build"
+
+# Path to our local library code (mostly for tests)
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Path to local library code (for Marimo)
+[tool.marimo.runtime]
+pythonpath = ["src"]
