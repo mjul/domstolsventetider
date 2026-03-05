@@ -45,10 +45,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     backlog_slider = mo.ui.slider(
-        0.0,300,
-        step=10,
-        value=200,
-        label="Rettens mindste ventetid (backlog)"
+        0.0, 300, step=10, value=200, label="Rettens mindste ventetid (backlog)"
     )
     mo.hstack([backlog_slider])
     return (backlog_slider,)
@@ -172,14 +169,10 @@ def _(HovedforhandlingScheduler):
     for b in bs:
         scheduler = HovedforhandlingScheduler(0, b, b, b)
         r = scheduler.simulate(antal_sager=n, seed=1)
-        gns.append(r['gennemsnit'])
-        p95s.append(r['p95'])
+        gns.append(r["gennemsnit"])
+        p95s.append(r["p95"])
 
-    df = pl.DataFrame({
-        'b': bs,
-        'gns': gns,
-        'p95': p95s
-    })
+    df = pl.DataFrame({"b": bs, "gns": gns, "p95": p95s})
     return alt, df
 
 
@@ -187,13 +180,18 @@ def _(HovedforhandlingScheduler):
 def _(alt, df, mo):
 
     # 2. Create the Altair chart using the Polars DataFrame
-    _chart = alt.Chart(df).mark_line().encode(
-        x=alt.X('b:Q', axis=alt.Axis(format='%'), title='Belægningsgrad (alle)'),
-        y=alt.Y('p95:Q', title='P 95')
-    ).properties(
-        title='Ventetiderne stiger når belægningsgraderne stiger',
-        width=600,
-        height=400
+    _chart = (
+        alt.Chart(df)
+        .mark_line()
+        .encode(
+            x=alt.X("b:Q", axis=alt.Axis(format="%"), title="Belægningsgrad (alle)"),
+            y=alt.Y("p95:Q", title="P 95"),
+        )
+        .properties(
+            title="Ventetiderne stiger når belægningsgraderne stiger",
+            width=600,
+            height=400,
+        )
     )
 
     mo.ui.altair_chart(_chart)
