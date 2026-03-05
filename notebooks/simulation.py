@@ -7,12 +7,6 @@ app = marimo.App(width="medium")
 @app.cell(hide_code=True)
 def _():
     import marimo as mo
-    import sys
-    from pathlib import Path
-
-    # Add src to path (alternatively use relative imports after uv add -e .)
-    #sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-
     from domstolsventetider.hovedforhandling import HovedforhandlingScheduler
 
     return HovedforhandlingScheduler, mo
