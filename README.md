@@ -2,6 +2,8 @@
 
 Vi bruger køteori til at undersøge ventetiderne ved domstolene.
 
+I første omgang opvarmningsøvelser med de indgående teknologier og en simpel model. 
+
 ## Forudsætninger
 - Python 3.14
 - `uv`
